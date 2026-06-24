@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiseido — Promoter Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a; --white: #fff; --red: #C8102E; --red-light: #fdf0f2; --red-mid: #f5c0c8;
+    --gold: #b8965a; --gray-100: #f7f7f7; --gray-200: #eee; --gray-400: #aaa; --gray-600: #666;
+    --gray-800: #222; --green: #1a6640; --green-light: #eef6f1; --amber: #92600a; --amber-light: #fdf4e3;
+    --font: Georgia, serif; --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  body { font-family: var(--sans); background: var(--gray-100); color: var(--gray-800); min-height: 100vh; }
+
+  .header { background: var(--black); padding: 28px 24px 20px; position: relative; }
+  .header::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--red); }
+  .header-eyebrow { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .header h1 { font-family:var(--font); font-size:26px; font-weight:normal; color:#fff; margin-bottom:4px; }
+  .header-sub { font-size:12px; color:var(--gray-400); }
+
+  .store-bar { background:#fff; border-bottom:1px solid var(--gray-200); padding:10px 24px; display:flex; align-items:center; gap:8px; overflow-x:auto; scrollbar-width:none; flex-wrap:nowrap; }
+  .store-bar::-webkit-scrollbar { display:none; }
+  .store-label { font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--gray-400); font-weight:600; }
+  .store-btn { font-size:12px; padding:5px 14px; border-radius:20px; border:1px solid var(--gray-200); background:#fff; color:var(--gray-600); cursor:pointer; font-family:var(--sans); transition:all .15s; }
+  .store-btn:hover { border-color:var(--red); color:var(--red); }
+  .store-btn.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+  .nav { background:#fff; border-bottom:1px solid var(--gray-200); display:flex; overflow-x:auto; scrollbar-width:none; padding:0 24px; }
+  .nav::-webkit-scrollbar { display:none; }
+  .nav-tab { font-size:13px; color:var(--gray-400); padding:14px 16px 12px; cursor:pointer; white-space:nowrap; border-bottom:2px solid transparent; font-family:var(--sans); background:none; border-left:none; border-right:none; border-top:none; transition:all .15s; }
+  .nav-tab:hover { color:var(--gray-800); }
+  .nav-tab.active { color:var(--black); border-bottom-color:var(--red); font-weight:600; }
+
+  .content { padding:20px 24px 40px; max-width:700px; margin:0 auto; }
+  .panel { display:none; } .panel.active { display:block; }
+
+  .card { background:#fff; border-radius:10px; border:1px solid var(--gray-200); margin-bottom:12px; overflow:hidden; }
+  .card-head { display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--gray-200); }
+  .card-num { width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; }
+  .card-title { font-size:13px; font-weight:600; color:var(--gray-800); }
+  .card-badge { margin-left:auto; font-size:10px; font-weight:700; letter-spacing:.06em; padding:3px 8px; border-radius:4px; text-transform:uppercase; }
+  .card-body { padding:14px 16px; font-size:13px; color:var(--gray-600); line-height:1.7; }
+  .card-body a { color:var(--red); text-decoration:none; }
+  .card.accent-danger { border-left:3px solid var(--red); }
+  .card.accent-warn { border-left:3px solid #e8a020; }
+  .card.accent-success { border-left:3px solid var(--green); }
+  .num-default { background:var(--gray-100); color:var(--gray-600); }
+  .num-info { background:#e8f0fe; color:#1a56b0; }
+  .num-warn { background:var(--amber-light); color:var(--amber); }
+  .num-danger { background:var(--red-light); color:var(--red); }
+  .num-success { background:var(--green-light); color:var(--green); }
+  .badge-danger { background:var(--red-light); color:var(--red); }
+  .badge-warn { background:var(--amber-light); color:var(--amber); }
+  .attire-grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .attire-pill { font-size:12px; background:var(--gray-100); color:var(--gray-800); padding:4px 10px; border-radius:20px; border:1px solid var(--gray-200); }
+  .attire-pill.no { background:var(--red-light); border-color:var(--red-mid); color:var(--red); }
+
+  /* Brand tabs */
+  .brand-tabs { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+  .brand-tab { font-size:12px; padding:6px 16px; border-radius:20px; border:1px solid var(--gray-200); background:#fff; color:var(--gray-600); cursor:pointer; font-family:var(--sans); transition:all .15s; }
+  .brand-tab:hover { border-color:var(--black); color:var(--black); }
+  .brand-tab.active { background:var(--black); color:#fff; border-color:var(--black); }
+  .brand-panel { display:none; } .brand-panel.active { display:block; }
+
+  /* Brand hero card */
+  .brand-hero { background:var(--black); border-radius:10px; padding:16px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand-hero-left {}
+  .brand-hero-name { font-family:var(--font); font-size:20px; font-weight:normal; color:#fff; margin-bottom:2px; }
+  .brand-hero-tag { font-size:11px; color:var(--gold); letter-spacing:.06em; }
+  .view-tangs-btn { display:inline-flex; align-items:center; gap:6px; background:var(--red); color:#fff; font-size:12px; font-weight:600; padding:9px 16px; border-radius:8px; text-decoration:none; white-space:nowrap; font-family:var(--sans); flex-shrink:0; transition:opacity .15s; }
+  .view-tangs-btn:hover { opacity:.85; }
+  .view-tangs-btn svg { width:13px; height:13px; }
+
+  /* Product cards */
+  .product-card { background:#fff; border-radius:10px; border:1px solid var(--gray-200); overflow:hidden; margin-bottom:10px; }
+  .product-header { background:#1a1a1a; padding:12px 16px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .product-name { font-family:var(--font); font-size:15px; color:#fff; font-weight:normal; margin-bottom:3px; }
+  .product-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .product-type { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); }
+  .product-gender { font-size:10px; padding:2px 7px; border-radius:10px; border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.6); }
+
+  /* Price tag in product header */
+  .price-tag { text-align:right; flex-shrink:0; }
+  .price-amount { font-size:15px; font-weight:700; color:#fff; }
+  .price-size { font-size:10px; color:rgba(255,255,255,.45); margin-top:1px; }
+
+  .product-body { padding:12px 16px; }
+  .scent-row { display:flex; gap:6px; margin-bottom:9px; flex-wrap:wrap; }
+  .scent-tag { font-size:11px; padding:3px 9px; border-radius:20px; border:1px solid var(--gray-200); color:var(--gray-600); background:var(--gray-100); }
+  .scent-tag.top { background:#f0f7ff; border-color:#c5ddf9; color:#1a56b0; }
+  .scent-tag.heart { background:var(--red-light); border-color:var(--red-mid); color:var(--red); }
+  .scent-tag.base { background:var(--amber-light); border-color:#f0d5a0; color:var(--amber); }
+  .product-desc { font-size:12px; color:var(--gray-600); line-height:1.6; }
+
+  .scent-legend { display:flex; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+  .legend-item { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--gray-600); }
+  .legend-dot { width:8px; height:8px; border-radius:50%; }
+  .dot-top { background:#5b9bd5; } .dot-heart { background:var(--red); } .dot-base { background:#c49a3a; }
+
+  .tip-box { background:var(--gray-100); border-radius:8px; padding:12px 14px; font-size:12px; color:var(--gray-600); line-height:1.7; margin-bottom:10px; }
+  .tip-box strong { color:var(--gray-800); }
+
+  .notice-box { background:#fff; border:1px solid var(--gray-200); border-radius:8px; padding:11px 14px; font-size:12px; color:var(--gray-400); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .notice-box a { color:var(--red); text-decoration:none; }
+
+  /* Store info */
+  .info-card { background:#fff; border-radius:10px; border:1px solid var(--gray-200); padding:16px; margin-bottom:12px; }
+  .info-store-name { font-family:var(--font); font-size:16px; color:var(--black); margin-bottom:10px; }
+  .info-row { display:flex; align-items:flex-start; gap:10px; padding:6px 0; border-bottom:1px solid var(--gray-200); font-size:13px; }
+  .info-row:last-child { border-bottom:none; }
+  .info-key { color:var(--gray-400); min-width:90px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; padding-top:2px; }
+  .info-val { color:var(--gray-800); flex:1; line-height:1.5; }
+  .info-val a { color:var(--red); text-decoration:none; }
+
+  /* AI chat */
+  .ai-section { background:#fff; border-radius:10px; border:1px solid var(--gray-200); overflow:hidden; }
+  .ai-header { background:var(--black); padding:12px 16px; display:flex; align-items:center; gap:10px; }
+  .ai-dot { width:8px; height:8px; border-radius:50%; background:var(--red); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .ai-title { font-size:12px; color:#fff; font-weight:600; }
+  .ai-subtitle { font-size:11px; color:var(--gray-400); margin-left:auto; }
+  .chat-area { padding:14px 16px; min-height:160px; max-height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .chat-msg { max-width:88%; padding:9px 12px; border-radius:10px; font-size:13px; line-height:1.5; }
+  .chat-msg.user { background:var(--black); color:#fff; align-self:flex-end; border-bottom-right-radius:3px; }
+  .chat-msg.ai { background:var(--gray-100); color:var(--gray-800); align-self:flex-start; border-bottom-left-radius:3px; }
+  .chat-msg.loading { color:var(--gray-400); font-style:italic; }
+  .chat-input-row { display:flex; border-top:1px solid var(--gray-200); padding:10px 16px; gap:8px; }
+  .chat-input { flex:1; border:1px solid var(--gray-200); border-radius:6px; padding:8px 11px; font-size:13px; font-family:var(--sans); color:var(--gray-800); outline:none; }
+  .chat-input:focus { border-color:var(--red); }
+  .chat-send { background:var(--red); color:#fff; border:none; border-radius:6px; padding:8px 16px; font-size:13px; cursor:pointer; font-family:var(--sans); font-weight:600; }
+  .chat-send:disabled { opacity:.4; cursor:default; }
+  .quick-qs { padding:0 16px 12px; display:flex; flex-wrap:wrap; gap:6px; }
+  .quick-q { font-size:11px; background:#fff; border:1px solid var(--gray-200); color:var(--gray-600); padding:4px 10px; border-radius:20px; cursor:pointer; font-family:var(--sans); }
+  .quick-q:hover { border-color:var(--red); color:var(--red); }
+
+  @media(max-width:480px){
+    .content{padding:16px 16px 40px;}
+    .header{padding:22px 16px 16px;}
+    .store-bar{padding:10px 16px;}
+    .nav{padding:0 16px;}
+    .brand-hero{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Promoter Reference Guide</div>
+  <h1>Shiseido Fragrance</h1>
+  <div class="header-sub">Read before your first shift &middot; Keep for reference</div>
+</div>
+
+<div class="store-bar">
+  <span class="store-label">Counter:</span>
+  <button class="store-btn active" onclick="setStore('tangs_orchard',this)">Tangs Orchard</button>
+  <button class="store-btn" onclick="setStore('tangs_vivo',this)">Tangs Vivo</button>
+  <button class="store-btn" onclick="setStore('metro_paragon',this)">Metro Paragon</button>
+  <button class="store-btn" onclick="setStore('takashimaya',this)">Takashimaya</button>
+  <button class="store-btn" onclick="setStore('metro_woodlands',this)">Metro Woodlands</button>
+  <button class="store-btn" onclick="setStore('bhg_bugis',this)">BHG Bugis</button>
+</div>
+
+<div class="nav">
+  <button class="nav-tab active" onclick="showPanel('rules',this)">Rules & Reminders</button>
+  <button class="nav-tab" onclick="showPanel('products',this)">Product Brief</button>
+  <button class="nav-tab" onclick="showPanel('store',this)">Store Info</button>
+  <button class="nav-tab" onclick="showPanel('ask',this)">Ask Anything</button>
+</div>
+
+<div class="content">
+
+  <!-- RULES -->
+  <div class="panel active" id="panel-rules">
+    <div class="card">
+      <div class="card-head"><div class="card-num num-info">1</div><div class="card-title">Reporting & Clock-in</div></div>
+      <div class="card-body">Update the team when you arrive (after registering at the staff entrance).<br><br>Use <strong>Cegid system</strong> for: clock in &rarr; opening &rarr; closing &rarr; clock out.</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-num num-default">2</div><div class="card-title">Work Attire & Grooming</div></div>
+      <div class="card-body">
+        <div class="attire-grid">
+          <span class="attire-pill">&#10003; Full black outfit</span><span class="attire-pill">&#10003; Plain / small-logo black top</span>
+          <span class="attire-pill">&#10003; Long pants</span><span class="attire-pill">&#10003; Black covered shoes</span>
+          <span class="attire-pill">&#10003; Hair tied up (if long)</span>
+          <span class="attire-pill no">&#10005; No jeans</span><span class="attire-pill no">&#10005; No sports shoes</span><span class="attire-pill no">&#10005; No backpacks</span>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:var(--gray-400);">Only small bags or sling bags — departmental store restriction.</div>
+      </div>
+    </div>
+    <div class="card accent-warn">
+      <div class="card-head"><div class="card-num num-warn">3</div><div class="card-title">Free Gift / Tester Policy</div><span class="card-badge badge-warn">Check first</span></div>
+      <div class="card-body">1 small tester or vial per customer buying a <strong>100ml</strong> bottle.<br>If customer buys more than 1 &times; 100ml — check with agent first.<br><br><strong>Contact:</strong> Jia Yin Jaelyn &mdash; 8817 3661</div>
+    </div>
+    <div class="card accent-danger">
+      <div class="card-head"><div class="card-num num-danger">!</div><div class="card-title">No Taking FOC / Gift Items</div><span class="card-badge badge-danger">Zero tolerance</span></div>
+      <div class="card-body">Do <strong>not</strong> take any free-of-charge or gift items — these are for customers only.<br><br>If caught by security: <strong>permanent ban.</strong></div>
+    </div>
+    <div class="card accent-success">
+      <div class="card-head"><div class="card-num num-success">7</div><div class="card-title">Counter Cleanliness</div></div>
+      <div class="card-body">After clocking in and completing opening, clean the counter. Products dust-free and displayed neatly. Thank you!</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-num num-info">4</div><div class="card-title">Training & Resources</div></div>
+      <div class="card-body">Full training deck and details in the Promoter Guide:<br><br><a href="https://drive.google.com/drive/folders/1aSNBMqUXv-DiEfsGmUmFSOWW4BbY8-ig" target="_blank">&#128194; Open Promoter Guide on Google Drive &rarr;</a><br><br><span style="font-size:12px;color:var(--gray-400);">Go through all folders before your shift.</span></div>
+    </div>
+
+    <div class="card accent-warn">
+      <div class="card-head"><div class="card-num num-warn">🎁</div><div class="card-title">Free Gift Mechanics — Metro Paragon</div><span class="card-badge badge-warn">Metro Paragon Only</span></div>
+      <div class="card-body" style="padding:0;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <tr style="background:var(--gray-100);"><td style="padding:10px 16px;font-weight:600;color:var(--gray-800);width:48%;vertical-align:top;">30ml / 50ml perfume</td><td style="padding:10px 16px;color:var(--gray-600);vertical-align:top;">2–4 vials</td></tr>
+          <tr style="background:#fff;"><td style="padding:10px 16px;font-weight:600;color:var(--gray-800);vertical-align:top;">100ml perfume</td><td style="padding:10px 16px;color:var(--gray-600);vertical-align:top;">3–4 vials + bag/pouch</td></tr>
+          <tr style="background:var(--gray-100);"><td style="padding:10px 16px;font-weight:600;color:var(--gray-800);vertical-align:top;">Customer compares with competitor</td><td style="padding:10px 16px;color:var(--gray-600);vertical-align:top;">+1 spray or miniature</td></tr>
+          <tr style="background:#fff;"><td style="padding:10px 16px;font-weight:600;color:var(--gray-800);vertical-align:top;">Spend above $300</td><td style="padding:10px 16px;color:var(--gray-600);vertical-align:top;">100ml loyalty + 1 miniature + 4–6 vials</td></tr>
+          <tr style="background:var(--gray-100);"><td style="padding:10px 16px;font-weight:600;color:var(--gray-800);vertical-align:top;">Spend below $200</td><td style="padding:10px 16px;color:var(--gray-600);vertical-align:top;">$50 loyalty + 1 miniature + 3–4 vials</td></tr>
+          <tr style="background:#fff;border-bottom:1px solid var(--gray-200);"><td style="padding:10px 16px;font-weight:600;color:var(--gray-800);vertical-align:top;">Gift set</td><td style="padding:10px 16px;color:var(--gray-600);vertical-align:top;">1 miniature/spray + 1 bag + 2–4 vials<br><span style="font-size:11px;color:var(--amber);">White tag — NO card membership or store-wide promo discount</span></td></tr>
+        </table>
+        <div style="padding:11px 16px;background:var(--red-light);font-size:12px;color:var(--red);font-weight:600;line-height:1.6;">⚠️ Do NOT over-give. Promoter bears the cost if over-given.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="panel" id="panel-products">
+
+    <div class="notice-box">
+      &#128722; Tap <strong style="color:var(--gray-800);">&nbsp;View on Tangs / BHG&nbsp;</strong> for live prices, product photos &amp; full range.
+    </div>
+
+    <div class="brand-tabs">
+      <button class="brand-tab active" onclick="showBrand('issey',this)">Issey Miyake</button>
+      <button class="brand-tab" onclick="showBrand('narciso',this)">Narciso Rodriguez</button>
+      <button class="brand-tab" onclick="showBrand('tory',this)">Tory Burch</button>
+    </div>
+
+    <!-- ISSEY MIYAKE -->
+    <div class="brand-panel active" id="brand-issey">
+      <div class="brand-hero">
+        <div class="brand-hero-left">
+          <div class="brand-hero-name">Issey Miyake</div>
+          <div class="brand-hero-tag">Japanese minimalism &middot; Water &middot; Nature &middot; Clean design</div>
+        </div>
+        <a id="store-link-issey" class="view-tangs-btn" href="https://bhgsingapore.com.sg/brand/issey-miyake" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View on BHG
+        </a>
+      </div>
+      <div class="scent-legend">
+        <span class="legend-item"><span class="legend-dot dot-top"></span>Top</span>
+        <span class="legend-item"><span class="legend-dot dot-heart"></span>Heart</span>
+        <span class="legend-item"><span class="legend-dot dot-base"></span>Base</span>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">L'Eau d'Issey EDPI</div><div class="product-meta"><span class="product-type">Floral Aquatic &middot; Icon</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$127</div><div class="price-size">Tangs · BHG S$127</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Lotus</span><span class="scent-tag top">Rose</span><span class="scent-tag heart">Lily</span><span class="scent-tag heart">White Flowers</span><span class="scent-tag base">Sandalwood</span><span class="scent-tag base">Musk</span></div>
+          <div class="product-desc">The original (1992). Fresh, clean, aquatic — like the scent of water on skin. A timeless bestseller. Great for gifting and everyday wear.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Lumiere D'Issey EDP</div><div class="product-meta"><span class="product-type">Floral Woody</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$120</div><div class="price-size">BHG (30ml)</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Bergamot</span><span class="scent-tag top">Pear</span><span class="scent-tag heart">White Flowers</span><span class="scent-tag heart">Iris</span><span class="scent-tag base">Musk</span><span class="scent-tag base">Sandalwood</span></div>
+          <div class="product-desc">Luminous and elegant — a radiant floral that catches the light. Soft and wearable for everyday.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">L'Eau d'Issey Pour Homme EDP</div><div class="product-meta"><span class="product-type">Aquatic Woody</span><span class="product-gender">Men</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$111</div><div class="price-size">Tangs · BHG S$111</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Yuzu</span><span class="scent-tag top">Bergamot</span><span class="scent-tag heart">Sage</span><span class="scent-tag heart">Coriander</span><span class="scent-tag base">Cedarwood</span><span class="scent-tag base">Musk</span></div>
+          <div class="product-desc">A richer, warmer interpretation of the classic for men. Clean and aquatic with woody depth. Great for everyday and office wear.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">L'Eau d'Issey Pour Homme EDP (Refill)</div><div class="product-meta"><span class="product-type">Aquatic Woody &middot; Refill</span><span class="product-gender">Men</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$188</div><div class="price-size">BHG</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Yuzu</span><span class="scent-tag heart">Sage</span><span class="scent-tag base">Cedarwood</span></div>
+          <div class="product-desc">Refill bottle for L'Eau d'Issey Pour Homme EDP. Eco-friendly option — same great scent, larger format.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Le Sel d'Issey EDT</div><div class="product-meta"><span class="product-type">Woody Aquatic &middot; 2024</span><span class="product-gender">Men</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$172</div><div class="price-size">Tangs · BHG S$185</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Sea Salt</span><span class="scent-tag top">Ginger</span><span class="scent-tag heart">Seaweed</span><span class="scent-tag heart">Vetiver</span><span class="scent-tag base">Cedarwood</span><span class="scent-tag base">Oakmoss</span></div>
+          <div class="product-desc">Salty, fresh, mineral — like a sea breeze. Vegan and eco-conscious. Strong projection, great for hot Singapore weather.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Le Sel d'Issey EDP Refill</div><div class="product-meta"><span class="product-type">Woody Aquatic &middot; Refill</span><span class="product-gender">Men</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$212</div><div class="price-size">BHG</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Sea Salt</span><span class="scent-tag heart">Vetiver</span><span class="scent-tag base">Cedarwood</span></div>
+          <div class="product-desc">Refill for Le Sel d'Issey EDP. Eco-friendly larger format.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Le Sel d'Issey EDT Refill</div><div class="product-meta"><span class="product-type">Woody Aquatic &middot; Refill</span><span class="product-gender">Men</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$196</div><div class="price-size">BHG</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Sea Salt</span><span class="scent-tag heart">Vetiver</span><span class="scent-tag base">Cedarwood</span></div>
+          <div class="product-desc">Refill for Le Sel d'Issey EDT. Sustainable option for regular customers.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">L'Eau d'Issey Solar Lavender EDTI</div><div class="product-meta"><span class="product-type">Aromatic Fresh</span><span class="product-gender">Men</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$175</div><div class="price-size">from Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Lavender</span><span class="scent-tag top">Yuzu</span><span class="scent-tag heart">Sage</span><span class="scent-tag base">Cedar</span><span class="scent-tag base">Musk</span></div>
+          <div class="product-desc">Sunny and aromatic — lavender lifted by citrus yuzu. Fresh yet warm. A great daytime scent for men who love clean, bright fragrances.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">L'Eau d'Issey Solar Violet EDTI</div><div class="product-meta"><span class="product-type">Floral Aquatic</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$208</div><div class="price-size">from Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Violet</span><span class="scent-tag top">Citrus</span><span class="scent-tag heart">Water Lily</span><span class="scent-tag base">Musk</span><span class="scent-tag base">Wood</span></div>
+          <div class="product-desc">A sun-drenched, violet-infused take on the L'Eau d'Issey icon. Floral and radiant for women who want something with more presence.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">L'Eau d'Issey Eau & Magnolia EDTI</div><div class="product-meta"><span class="product-type">Floral Aquatic</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$208</div><div class="price-size">from Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Magnolia</span><span class="scent-tag top">Green Notes</span><span class="scent-tag heart">Water Lily</span><span class="scent-tag heart">Jasmine</span><span class="scent-tag base">Musk</span><span class="scent-tag base">Sandalwood</span></div>
+          <div class="product-desc">Soft, fresh magnolia blooming over clean water notes. Elegant and feminine — a beautiful everyday or gifting option.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">A Drop d'Issey Essentielle EDP</div><div class="product-meta"><span class="product-type">Floral Musky</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">S$153 / S$101</div><div class="price-size">50ml / 30ml</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Bergamot</span><span class="scent-tag top">Pear</span><span class="scent-tag heart">Rose</span><span class="scent-tag heart">Jasmine</span><span class="scent-tag base">Musk</span><span class="scent-tag base">White Wood</span></div>
+          <div class="product-desc">Soft, feminine, and skin-close. A delicate floral-musky drop that wraps around the skin. Perfect for customers who love something understated and refined.</div>
+        </div>
+      </div>
+
+      <div class="tip-box"><strong>Selling tip:</strong> Women &rarr; L'Eau d'Issey (classic icon) or A Drop Essentielle (soft/musky). Men wanting fresh &rarr; Le Sel d'Issey or Solar Lavender. Bold evening &rarr; any EDTI version.</div>
+    </div>
+
+    <!-- NARCISO -->
+    <div class="brand-panel" id="brand-narciso">
+      <div class="brand-hero">
+        <div class="brand-hero-left">
+          <div class="brand-hero-name">Narciso Rodriguez</div>
+          <div class="brand-hero-tag">Modern American luxury &middot; Signature skin-like musk</div>
+        </div>
+        <a id="store-link-narciso" class="view-tangs-btn" href="https://bhgsingapore.com.sg/brand/narciso-rodriguez" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View on BHG
+        </a>
+      </div>
+      <div class="scent-legend">
+        <span class="legend-item"><span class="legend-dot dot-top"></span>Top</span>
+        <span class="legend-item"><span class="legend-dot dot-heart"></span>Heart</span>
+        <span class="legend-item"><span class="legend-dot dot-base"></span>Base</span>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">For Her EDP</div><div class="product-meta"><span class="product-type">Floral Musc &middot; Bestseller</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">—</div><div class="price-size">see Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Rose</span><span class="scent-tag top">Orange Blossom</span><span class="scent-tag heart">Osmanthus</span><span class="scent-tag heart">Musk</span><span class="scent-tag base">Sandalwood</span><span class="scent-tag base">Amber</span></div>
+          <div class="product-desc">The iconic bestseller since 2003. Powdery, skin-like musk — warm, feminine, addictive. A compliment magnet. Recommend for "I want something elegant."</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Pure Musc For Her EDP</div><div class="product-meta"><span class="product-type">Floral Woody Musk</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">—</div><div class="price-size">see Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">White Flowers</span><span class="scent-tag top">Bergamot</span><span class="scent-tag heart">Musk</span><span class="scent-tag heart">Jasmine</span><span class="scent-tag base">Cedarwood</span><span class="scent-tag base">Vanilla</span></div>
+          <div class="product-desc">Cleaner and airier than For Her. The musk is soft and skin-like — feels like wearing your best self. Great for everyday wear.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Musc Nude For Her EDP</div><div class="product-meta"><span class="product-type">Floral Woody Musk &middot; 2024</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">—</div><div class="price-size">see Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Pink Pepper</span><span class="scent-tag heart">Damask Rose</span><span class="scent-tag heart">Orange Blossom</span><span class="scent-tag base">Tonka Bean</span><span class="scent-tag base">Patchouli</span></div>
+          <div class="product-desc">A "second skin" fragrance — blends so naturally it feels like it belongs. Warm, rosy, lightly spiced. For customers wanting soft but distinctive.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">For Him Vetiver Musc EDT</div><div class="product-meta"><span class="product-type">Woody Aromatic &middot; 2024</span><span class="product-gender">Men</span></div></div>
+          <div class="price-tag"><div class="price-amount">—</div><div class="price-size">see Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Cypress</span><span class="scent-tag top">Cardamom</span><span class="scent-tag heart">Musk</span><span class="scent-tag heart">Lavender</span><span class="scent-tag base">Vetiver</span><span class="scent-tag base">Cedar</span></div>
+          <div class="product-desc">Clean, sophisticated — perfect office or everyday scent. Fresh vetiver with mineral musk. For men who want put-together without overpowering.</div>
+        </div>
+      </div>
+
+      <div class="tip-box"><strong>Selling tip:</strong> Narciso = musk. "Soft, elegant, skin-like" &rarr; this brand. For Her EDP = hero. Musc Nude = warmer. Pure Musc = lightest and airest.</div>
+    </div>
+
+    <!-- TORY BURCH -->
+    <div class="brand-panel" id="brand-tory">
+      <div class="brand-hero">
+        <div class="brand-hero-left">
+          <div class="brand-hero-name">Tory Burch</div>
+          <div class="brand-hero-tag">American fashion &middot; Feminine, vibrant, adventurous</div>
+        </div>
+        <a id="store-link-tory" class="view-tangs-btn" href="https://bhgsingapore.com.sg/brand/tory-burch" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View on BHG
+        </a>
+      </div>
+      <div class="scent-legend">
+        <span class="legend-item"><span class="legend-dot dot-top"></span>Top</span>
+        <span class="legend-item"><span class="legend-dot dot-heart"></span>Heart</span>
+        <span class="legend-item"><span class="legend-dot dot-base"></span>Base</span>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Sublime EDP</div><div class="product-meta"><span class="product-type">Floral Woody &middot; 2024 Hero</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">—</div><div class="price-size">see Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Mandarin</span><span class="scent-tag top">Pink Pepper</span><span class="scent-tag heart">Rose</span><span class="scent-tag heart">Osmanthus</span><span class="scent-tag base">Leather</span><span class="scent-tag base">Vetiver</span></div>
+          <div class="product-desc">The 2024 flagship — fronted by Kendall Jenner. Confident and sensual: soft florals with subtle leather. Feminine but with real edge. Use the campaign as a talking point.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Essence of Dreams — Love</div><div class="product-meta"><span class="product-type">Floral Woody</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">—</div><div class="price-size">see Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Blackcurrant</span><span class="scent-tag heart">Rose</span><span class="scent-tag base">Warm Wood</span></div>
+          <div class="product-desc">Classic rose with blackcurrant and warm wood. Alluring, romantic. Perfect for sentimental gifting.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Essence of Dreams — Freedom</div><div class="product-meta"><span class="product-type">Floral Fresh</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">—</div><div class="price-size">see Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Cactus Flower</span><span class="scent-tag heart">Lavender</span><span class="scent-tag base">Wood</span></div>
+          <div class="product-desc">Vibrant, energetic, uplifting. For customers who want something lively and unconventional.</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-header">
+          <div><div class="product-name">Essence of Dreams — Peace</div><div class="product-meta"><span class="product-type">Floral Oriental</span><span class="product-gender">Women</span></div></div>
+          <div class="price-tag"><div class="price-amount">—</div><div class="price-size">see Tangs</div></div>
+        </div>
+        <div class="product-body">
+          <div class="scent-row"><span class="scent-tag top">Citrus</span><span class="scent-tag heart">Lady of the Night</span><span class="scent-tag base">Honey</span></div>
+          <div class="product-desc">Heady, enchanting, exotic — built around the rare Lady of the Night flower with honey warmth. For customers who love something dreamy and unique.</div>
+        </div>
+      </div>
+
+      <div class="tip-box"><strong>Selling tip:</strong> Lead with <strong>Sublime</strong> — use the Kendall Jenner campaign as a talking point. Essence of Dreams works great for gifting — let customers pick by mood: Love / Freedom / Peace.</div>
+    </div>
+
+  </div>
+
+  <!-- STORE INFO -->
+  <div class="panel" id="panel-store">
+    <div id="store-info-content"></div>
+  </div>
+
+  <!-- ASK ANYTHING -->
+  <div class="panel" id="panel-ask">
+    <div class="ai-section">
+      <div class="ai-header"><div class="ai-dot"></div><div class="ai-title">Product & Rules Assistant</div><div class="ai-subtitle">Powered by AI</div></div>
+      <div class="chat-area" id="chat-area">
+        <div class="chat-msg ai">Hi! Ask me anything about Issey Miyake, Narciso Rodriguez, or Tory Burch — or about the promoter rules and selling tips.</div>
+      </div>
+      <div class="quick-qs">
+        <button class="quick-q" onclick="sendQuick('What is the difference between Narciso For Her and Pure Musc?')">For Her vs Pure Musc?</button>
+        <button class="quick-q" onclick="sendQuick('How many testers can I give a customer?')">Tester policy?</button>
+        <button class="quick-q" onclick="sendQuick('Which Tory Burch scent should I recommend for a gift?')">Gift recommendation?</button>
+        <button class="quick-q" onclick="sendQuick('Customer wants something fresh and light for everyday. What do I recommend?')">Fresh everyday scent?</button>
+        <button class="quick-q" onclick="sendQuick('What should I do when I arrive at the store?')">Arrival steps?</button>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chat-input" type="text" placeholder="Ask about products, rules, selling tips..." />
+        <button class="chat-send" id="chat-send" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const storeData = {
+  tangs_orchard: {
+    name: 'Tangs Orchard (Tang Plaza)',
+    address: '310 & 320 Orchard Road, Singapore 238864',
+    floor: 'B1 Cosmetics Hall',
+    hours: 'Mon–Thu 10:30am–8:30pm | Fri–Sun 10:00am–9:00pm',
+    entrance: 'Staff Entrance via side door — refer to Promoter Guide',
+    cegid: 'Yes — clock in/out via Cegid terminal',
+    cashier: 'Payment processed at the <strong>NARS counter cashier</strong> (sister brand). If unsure how to operate, approach NARS staff politely and ask for help or a quick walkthrough — same brand family, don\'t hesitate!',
+    notes: 'No backpacks. Counter must be clean and products displayed neatly.',
+    links: {
+      label: 'Tangs',
+      issey: 'https://tangs.com/productlist/brand/issey-miyake?pageSize=24&pageNo=1&brandCode=issey-miyake',
+      narciso: 'https://tangs.com/productlist/brand/NARCISO-RODRIGUEZ?pageSize=24&pageNo=1&brandCode=NARCISO-RODRIGUEZ',
+      tory: 'https://tangs.com/productlist/brand/tory-burch?pageSize=24&pageNo=1&brandCode=tory-burch'
+    }
+  },
+  tangs_vivo: {
+    name: 'Tangs VivoCity',
+    address: '1 HarbourFront Walk, #01-187 & #02-189, VivoCity, Singapore 098585',
+    floor: 'Level 1 — Beauty section',
+    hours: 'Daily 10:00am–10:00pm',
+    entrance: 'Staff Entrance — refer to Promoter Guide',
+    cegid: 'Yes — clock in/out via Cegid terminal',
+    cashier: null,
+    notes: 'No backpacks. Counter must be clean and products displayed neatly.',
+    links: {
+      label: 'Tangs',
+      issey: 'https://tangs.com/productlist/brand/issey-miyake?pageSize=24&pageNo=1&brandCode=issey-miyake',
+      narciso: 'https://tangs.com/productlist/brand/NARCISO-RODRIGUEZ?pageSize=24&pageNo=1&brandCode=NARCISO-RODRIGUEZ',
+      tory: 'https://tangs.com/productlist/brand/tory-burch?pageSize=24&pageNo=1&brandCode=tory-burch'
+    }
+  },
+  metro_paragon: {
+    name: 'Metro Paragon',
+    address: '290 Orchard Road, #02-28, Paragon, Singapore 238859',
+    floor: 'Level 2 — Beauty Gallery',
+    hours: 'Daily 10:00am–9:30pm',
+    entrance: 'Staff Entrance — refer to Promoter Guide',
+    cegid: 'Yes — clock in/out via Cegid terminal',
+    cashier: null,
+    giftmechanics: [
+      { label: '30ml / 50ml perfume', value: '2–4 vials' },
+      { label: '100ml perfume', value: '3–4 vials + bag/pouch' },
+      { label: 'Competitor comparison', value: '+1 spray or miniature (only if customer compares with competitor)' },
+      { label: 'Spend above $300', value: '100ml loyalty + 1 miniature + 4–6 vials' },
+      { label: 'Spend below $200', value: '$50 loyalty + 1 miniature + 3–4 vials' },
+      { label: 'Gift set', value: '1 miniature/spray + 1 bag + 2–4 vials' },
+    ],
+    giftwarning: '⚠️ Gift sets have a white tag — NO discount for card membership or store-wide promotions. Do NOT over-give. Promoter bears the cost if over-given.',
+    notes: 'No backpacks. Counter must be clean and products displayed neatly.',
+    links: {
+      label: 'Metro',
+      issey: 'https://metro.com.sg/collections/issey-miyake',
+      narciso: 'https://metro.com.sg/collections/narciso-rodriguez',
+      tory: 'https://metro.com.sg/collections/tory-burch'
+    }
+  },
+  takashimaya: {
+    name: 'Takashimaya (Ngee Ann City)',
+    address: '391A Orchard Road, Ngee Ann City, Singapore 238873',
+    floor: 'B1 — Cosmetics & Fragrances Hall',
+    hours: 'Daily 10:00am–9:30pm',
+    entrance: 'Staff Entrance — refer to Promoter Guide',
+    cegid: 'Yes — clock in/out via Cegid terminal',
+    cashier: null,
+    notes: 'No backpacks. Counter must be clean and products displayed neatly.',
+    links: {
+      label: 'Takashimaya',
+      issey: 'https://www.takashimaya.com.sg/search?q=issey+miyake',
+      narciso: 'https://www.takashimaya.com.sg/search?q=narciso+rodriguez',
+      tory: 'https://www.takashimaya.com.sg/search?q=tory+burch'
+    }
+  },
+  metro_woodlands: {
+    name: 'Metro Woodlands (Causeway Point)',
+    address: '1 Woodlands Square, #01-18/19, Causeway Point, Singapore 738099',
+    floor: 'Level 1 — Beauty section',
+    hours: 'Daily 10:00am–10:00pm',
+    entrance: 'Staff Entrance — refer to Promoter Guide',
+    cegid: 'Yes — clock in/out via Cegid terminal',
+    cashier: null,
+    giftmechanics: null,
+    notes: 'No backpacks. Counter must be clean and products displayed neatly.',
+    links: {
+      label: 'Metro',
+      issey: 'https://metro.com.sg/collections/issey-miyake',
+      narciso: 'https://metro.com.sg/collections/narciso-rodriguez',
+      tory: 'https://metro.com.sg/collections/tory-burch'
+    }
+  },
+  bhg_bugis: {
+    name: 'BHG Bugis (Bugis Junction)',
+    address: '200 Victoria Street, #01-100, #02-17 & #03-11, Bugis Junction, Singapore 188021',
+    floor: 'Level 1 — Beauty Hall (13,000 sqft, 45 fragrance labels)',
+    hours: 'Daily 10:30am–10:00pm',
+    entrance: 'Staff Entrance — refer to Promoter Guide',
+    cegid: 'Yes — clock in/out via Cegid terminal',
+    cashier: 'BHG Beauty Hall has <strong>store-in-store cashiers</strong> — payment can be processed within the brand area directly.',
+    giftmechanics: null,
+    notes: 'No backpacks. Counter must be clean and products displayed neatly.',
+    links: {
+      label: 'BHG',
+      issey: 'https://bhgsingapore.com.sg/brand/issey-miyake',
+      narciso: 'https://bhgsingapore.com.sg/brand/narciso-rodriguez',
+      tory: 'https://bhgsingapore.com.sg/brand/tory-burch'
+    }
+  }
+};
+let currentStore = 'tangs_orchard';
+
+function setStore(store, btn) {
+  currentStore = store;
+  document.querySelectorAll('.store-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderStoreInfo();
+  updateProductLinks();
+}
+
+function updateProductLinks() {
+  const l = storeData[currentStore].links;
+  const svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+  const brands = { issey: 'issey', narciso: 'narciso', tory: 'tory' };
+  Object.keys(brands).forEach(key => {
+    const btn = document.getElementById('store-link-' + key);
+    if (btn) { btn.href = l[key]; btn.innerHTML = svg + ' View on ' + l.label; }
+  });
+}
+function renderStoreInfo() {
+  const s = storeData[currentStore];
+  document.getElementById('store-info-content').innerHTML = `
+    <div class="info-card">
+      <div class="info-store-name">${s.name}</div>
+      <div class="info-row"><div class="info-key">Address</div><div class="info-val">${s.address}</div></div>
+      <div class="info-row"><div class="info-key">Counter</div><div class="info-val">${s.floor}</div></div>
+      <div class="info-row"><div class="info-key">Hours</div><div class="info-val">${s.hours}</div></div>
+      <div class="info-row"><div class="info-key">Staff Entry</div><div class="info-val">${s.entrance}</div></div>
+      <div class="info-row"><div class="info-key">Clock-in</div><div class="info-val">${s.cegid}</div></div>
+      ${s.cashier ? `<div class="info-row accent-warn"><div class="info-key">Cashier</div><div class="info-val">${s.cashier}</div></div>` : ''}
+      <div class="info-row"><div class="info-key">Notes</div><div class="info-val">${s.notes}</div></div>
+    </div>
+    ${s.giftmechanics ? `
+    <div class="card accent-warn" style="margin-bottom:12px;">
+      <div class="card-head">
+        <div class="card-num num-warn">🎁</div>
+        <div class="card-title">Free Gift Mechanics — Metro Paragon</div>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          ${s.giftmechanics.map((r,i) => `
+          <tr style="border-bottom:1px solid var(--gray-200);background:${i%2===0?'#fff':'var(--gray-100)'}">
+            <td style="padding:10px 16px;color:var(--gray-800);font-weight:600;width:45%;vertical-align:top;">${r.label}</td>
+            <td style="padding:10px 16px;color:var(--gray-600);vertical-align:top;">${r.value}</td>
+          </tr>`).join('')}
+        </table>
+        <div style="padding:12px 16px;background:var(--red-light);border-top:1px solid var(--red-mid);font-size:12px;color:var(--red);font-weight:600;line-height:1.6;">${s.giftwarning}</div>
+      </div>
+    </div>` : ''}
+    <div class="card">
+      <div class="card-body" style="font-size:12px;">
+        <strong>Brand pages on Tangs:</strong><br><br>
+        <a href="https://tangs.com/productlist/brand/issey-miyake?pageSize=24&pageNo=1&brandCode=issey-miyake" target="_blank">&#128722; Issey Miyake on Tangs &rarr;</a><br>
+        <a href="https://tangs.com/productlist/brand/NARCISO-RODRIGUEZ?pageSize=24&pageNo=1&brandCode=NARCISO-RODRIGUEZ" target="_blank">&#128722; Narciso Rodriguez on Tangs &rarr;</a><br>
+        <a href="https://tangs.com/productlist/brand/tory-burch?pageSize=24&pageNo=1&brandCode=tory-burch" target="_blank">&#128722; Tory Burch on Tangs &rarr;</a><br><br>
+        <a href="https://drive.google.com/drive/folders/1aSNBMqUXv-DiEfsGmUmFSOWW4BbY8-ig" target="_blank">&#128194; Promoter Guide (Google Drive) &rarr;</a>
+      </div>
+    </div>`;
+}
+
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function showBrand(id, btn) {
+  document.querySelectorAll('.brand-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.brand-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('brand-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+const SYSTEM = `You are a helpful assistant for Shiseido fragrance promoters in Singapore. You know:
+
+BRANDS & PRODUCTS:
+1. ISSEY MIYAKE — Japanese minimalism, clean/aquatic/nature-inspired. Prices from Tangs:
+   - L'Eau d'Issey EDPI (Women, Floral Aquatic, icon since 1992) — S$127
+   - L'Eau d'Issey Pour Homme EDP (Men, Aquatic Woody) — S$111
+   - Le Sel d'Issey EDT (Men, 2024, salty/sea/fresh, vegan) — S$172
+   - L'Eau d'Issey Solar Lavender EDTI (Men, Aromatic Fresh) — S$175
+   - L'Eau d'Issey Solar Violet EDTI (Women, Floral Aquatic) — S$208
+   - L'Eau d'Issey Eau & Magnolia EDTI (Women, Floral) — S$208
+   - A Drop d'Issey Essentielle EDP (Women, Floral Musky) — S$153 (50ml) / S$101 (30ml)
+
+2. NARCISO RODRIGUEZ — Modern American musk, skin-like. Check Tangs for current prices:
+   - For Her EDP (Women, Floral Musc, powdery skin-like musk, bestseller since 2003)
+   - Pure Musc For Her EDP (Women, cleaner/airier musk)
+   - Musc Nude For Her EDP (Women, 2024, warm rosy musk, "second skin")
+   - For Him Vetiver Musc EDT (Men, 2024, fresh vetiver + mineral musk)
+
+3. TORY BURCH — American fashion brand, feminine, vibrant. Check Tangs for current prices:
+   - Sublime EDP (Women, 2024 hero, Floral Woody Leather, Kendall Jenner campaign)
+   - Essence of Dreams — Love (Women, rose + blackcurrant + warm wood, romantic gifting)
+   - Essence of Dreams — Freedom (Women, cactus flower + lavender + wood, fresh/energetic)
+   - Essence of Dreams — Peace (Women, lady of the night flower + honey + citrus, exotic/dreamy)
+
+RULES:
+- Report arrival after Staff Entrance registration, update team
+- Cegid system: clock in, opening, closing, clock out
+- Full black attire, no jeans, no sports shoes, no backpack, hair tied if long
+- Free gift: 1 tester/vial per 100ml purchase; more than 1x100ml check with agent. Contact: Jia Yin Jaelyn 8817 3661
+- Never take FOC/gift items from counter — permanent ban if caught
+- Keep counter clean after opening
+
+SELLING TIPS:
+- Ask: light & fresh vs warm & rich vs bold & intense
+- Paper strip first, then skin test, let dry before asking for feedback
+- Issey = clean/minimalist; Narciso = musk/elegant; Tory Burch = fashion/vibrant
+- Sublime: use Kendall Jenner campaign as talking point
+- Essence of Dreams: let customer choose by mood
+
+Be short, friendly, practical. English or Singlish is fine.`;
+
+const msgs = [];
+async function sendMessage() {
+  const inp = document.getElementById('chat-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  addMsg(txt, 'user'); inp.value = '';
+  msgs.push({ role:'user', content:txt });
+  const load = addMsg('Thinking...', 'ai loading');
+  document.getElementById('chat-send').disabled = true;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ model:'claude-sonnet-4-6', max_tokens:1000, system:SYSTEM, messages:msgs }) });
+    const data = await res.json();
+    const reply = data.content?.find(b => b.type==='text')?.text || 'Sorry, try again.';
+    load.remove(); addMsg(reply, 'ai'); msgs.push({ role:'assistant', content:reply });
+  } catch(e) { load.remove(); addMsg('Connection issue. Try again.', 'ai'); }
+  document.getElementById('chat-send').disabled = false;
+}
+function addMsg(text, cls) {
+  const area = document.getElementById('chat-area');
+  const d = document.createElement('div'); d.className = 'chat-msg ' + cls; d.textContent = text;
+  area.appendChild(d); area.scrollTop = area.scrollHeight; return d;
+}
+function sendQuick(q) {
+  document.getElementById('chat-input').value = q;
+  document.querySelectorAll('.nav-tab')[3].click();
+  sendMessage();
+}
+document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key==='Enter') sendMessage(); });
+renderStoreInfo();
+</script>
+</body>
+</html>
